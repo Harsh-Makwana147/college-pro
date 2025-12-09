@@ -1,0 +1,58 @@
+{% load static %}
+
+{% include 'nav.html' %}
+<link rel="stylesheet" href="{% static 'remixicone.css' %}">
+<!-- <?php include("config/fontfamily.php")?>  -->
+<link rel="stylesheet" href="{% static 'singup.css' %}">
+<div class="login-container">
+    <div class="login-div">
+        <div class="image-part">
+            <img src="{% static 'image/register.png' %}" alt="image of register">
+        </div>
+        <a href="/">
+            <i class="ri-close-fill" id="close-icon"></i>
+        </a>
+        <form method="POST" action="/signup/">
+            {% csrf_token %}
+            <h1 class="heading">Sing Up</h1>
+           <label for="Username">Enter Your User Name</label>
+           <input type="text" name="username" class="from-input" required placeholder="Enter Your User Name">
+
+           <label for="Email" class="Email">Enter Your Email</label>
+           <input type="email" name="email" placeholder="Enter Your Eamil" required>
+
+            <div class="pass">
+           <label for="Password" class="password">password</label>
+           <input type="password" name="password" id="password" placeholder="Enter Password" required>
+           <i class="ri-eye-off-line" id="password-eye"></i>
+            </div>
+
+
+           <label for="Conform password" class="con-pass">Confrom password</label>
+           <input type="text" name="cofpassword" placeholder="Enter Conform Password" required>
+
+           <h3>
+            {{error}}    
+            </h3>
+           <input type="submit" value="Submit" id="sub" name="signup">
+           <h3>Already Have An Account? <a href="/login">Login</a></h3>
+        </form>
+    </div>
+</div>
+
+<script>
+     document.getElementById('password-eye').addEventListener('click', function(){
+        var password = document.getElementById('password');
+        if(password.type === 'password'){
+            password.type = 'text';
+            document.getElementById('password-eye').classList.remove('ri-eye-off-line');
+            document.getElementById('password-eye').classList.add('ri-eye-fill');
+        }else{
+            password.type = 'password';
+            document.getElementById('password-eye').classList.remove('ri-eye-fill');
+            document.getElementById('password-eye').classList.add('ri-eye-off-line');
+        }
+    });
+</script>
+
+{% include 'footer.html' %}

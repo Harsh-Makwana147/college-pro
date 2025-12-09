@@ -1,0 +1,112 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'remixicone.css' %}">
+<link rel="stylesheet" href="{% static 'nav.css' %}">
+
+<nav>
+        <div class="nav-div">
+            <div class="left-nav">
+                <a href="/" >
+                    <h1>AlphaEye</h1>
+                </a>
+            </div>
+            <div class="center-nav">
+                <ol class="list">
+                    <li><a href="/">Home<span></span></a></li>
+                    <li class="category">
+                        Category<span></span>
+                                <div class="category-div">
+                                    <div class="image-sec">
+                                        <img src="{% static 'image/Men-Icon.jpg' %}" alt="" srcset="" id="men">
+                                        <img src="{% static 'image/Women-Icon.jpg' %}" alt="" srcset="" id="women">
+                                        <img src="{% static 'image/unisex.png' %}" id="uniseximg" alt="" srcset="">
+                                    </div>
+                                    <div class="name-sec">
+                                        <div class="men">
+                                            <h3>Men Category</h3>
+                                            <?php while($men=mysqli_fetch_assoc($resultmen)){?>
+                                            <h5>
+                                                <a class="catlink" href="viewproduct.php?category=<?php echo $men['men']; ?>">
+                                                    <?php echo $men['men']; ?></a>
+                                            </h5>
+                                            <?php }?>
+                                        </div>
+                                        <div class="women">
+                                            <h3>Women Category</h3>
+                                            <?php while($women=mysqli_fetch_assoc($resultwomen)){?>
+                                            <h5>
+                                                <a  class="catlink" href="viewproduct.php?category=<?php echo $women['women']; ?>">
+                                                    <?php echo $women['women']; ?></a>
+                                            </h5>
+                                            <?php }?>
+                                        </div>
+                                        <div class="unisex">
+                                            <h3>Unisex Category</h3>
+                                            <?php while($unisex=mysqli_fetch_assoc($resultunisex)){?>
+                                            <h5>
+                                                <a class="catlink" href="viewproduct.php?category=<?php echo $unisex['setboth']; ?>">
+                                                    <?php echo $unisex['setboth']; ?></a>
+                                            </h5>
+                                            <?php }?>
+                                        </div>
+                                    </div>
+                                </div>
+                    </li>
+                    <li><a href="/viewproduct">Product<span></span></a></li>
+                    <li><a href="/aboutus">AboutUs <span></span></a></li>
+                </ol>
+            </div>
+            <div class="right-nav">
+                <i class="ri-search-line" id="search-icon"></i>
+            
+                {% if request.session.email %}
+                    <button id="user-logo">
+                        <i class="ri-close-circle-line" id="userclose" style="display:none"></i>
+            
+                        <span id="user-name-logo">
+                            {{ request.session.email|slice:":1" }}
+                        </span>
+                    </button>
+                {% else %}
+                    <a href="/login">
+                        <i class="ri-user-line"></i>
+                    </a>
+                {% endif %}
+            
+                <a href="/cart">
+                    <i class="ri-shopping-cart-2-line"></i>
+                </a>
+            </div>
+            <!-- search  box design -->
+           <div class="search-sec">
+                    <form method="get" action="/viewproduct">
+                        <input type="text" name="searchquery" placeholder="Search Product">
+                        <input type="submit" name="search" style="display:none">
+                        <h3>No recent searches</h3>
+                    </form>
+                    <button id="closesearch">
+                        <i class="ri-close-circle-line"></i>
+                    </button>
+           </div>
+
+           <!-- here user profile menu -->
+            <!-- user profile menu -->
+                <div class="menu-div">
+                    <ul>
+                        <li><a href="/profile">
+                            <i class="ri-shield-user-line"></i>Profile</a>
+                        </li>
+                        <li><a href="/userorder">
+                            <i class="ri-truck-line"></i>Orders</a>
+                        </li>
+                        <li><a href="/logout">
+                            <i class="ri-shut-down-line"></i>Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            <!-- user profile menu -->
+        <!-- </div> -->
+
+        </div>
+    </nav>
+
+    <script src="/static/js/nav.js"></script>
